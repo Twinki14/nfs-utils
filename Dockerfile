@@ -2,4 +2,4 @@ FROM alpine:3.22.2
 
 RUN apk add --no-cache nfs-utils
 
-ENTRYPOINT ["sleep", "infinity"]
+ENTRYPOINT ["/bin/sh", "-c", "trap 'kill 0' TERM; while true; do sleep 3600 & wait $!; done"]
