@@ -42,3 +42,6 @@ jobs:
         labels: ${{ steps.meta.outputs.labels }}
         cache-from: type=gha
         cache-to: type=gha,mode=max
+
+    - name: Dump context
+      uses: crazy-max/ghaction-dump-context@v2
